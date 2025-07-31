@@ -8,7 +8,6 @@ import java.util.List;
 // このインターフェースが MyBatis のマッパーであることを示すアノテーション
 @Mapper
 public interface UserMapper {
-
     /**
      * 指定されたユーザー名からユーザー情報を取得する。
      * @param username ユーザー名

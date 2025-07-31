@@ -5,6 +5,8 @@ package com.example.ost.repository;
 import com.example.ost.model.Admin;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Update;
 
 // MyBatis のマッパーとして Spring に認識させるアノテーション
 @Mapper

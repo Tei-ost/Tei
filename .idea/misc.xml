@@ -10,6 +10,8 @@
         <option value="$PROJECT_DIR$/ost-sns/pom.xml" />
         <option value="$PROJECT_DIR$/sns-ost/pom.xml" />
         <option value="$PROJECT_DIR$/login-demo/pom.xml" />
+        <option value="$PROJECT_DIR$/sns-reset/pom.xml" />
+        <option value="$PROJECT_DIR$/sns-rest/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">

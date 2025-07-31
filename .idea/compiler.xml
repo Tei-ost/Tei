@@ -16,24 +16,30 @@
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
         </processorPath>
-        <module name="login-demo" />
         <module name="sns-example" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="ins-demo" target="21" />
+      <module name="login-demo" target="21" />
       <module name="ost-sns" target="21" />
       <module name="sample-sns" target="21" />
       <module name="sns-ost" target="21" />
+      <module name="sns-reset" target="21" />
+      <module name="sns-rest" target="17" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="OST" options="-parameters" />
+      <module name="ins-demo" options="-parameters" />
       <module name="login-demo" options="-parameters" />
       <module name="ost-sns" options="-parameters" />
       <module name="sample-sns" options="-parameters" />
       <module name="sns-example" options="-parameters" />
       <module name="sns-ost" options="-parameters" />
+      <module name="sns-reset" options="-parameters" />
+      <module name="sns-rest" options="-parameters" />
     </option>
   </component>
 </project>
