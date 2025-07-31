@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ユーザーホーム</title>
+</head>
+<body>
+<h1>ようこそ、<span th:text="${displayName}"></span> さん！</h1>
+<p>これはユーザー専用のホームページです。</p>
+<a href="/login">ログアウト</a>
+</body>
+</html>

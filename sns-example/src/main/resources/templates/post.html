@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>投稿管理 - 管理者</title>
+</head>
+<body>
+<h1>投稿管理</h1>
+<ul>
+  <li th:each="post : ${posts}">
+    <form th:action="@{'/post/edit/' + ${post.id}}" method="post">
+      <input type="text" name="content" th:value="${post.content}" required />
+      <button type="submit">編集</button>
+    </form>
+
+    <form th:action="@{'/post/delete/' + ${post.id}}" method="get" style="display:inline">
+      <button type="submit">削除</button>
+    </form>
+    <span>（投稿者: <span th:text="${post.authorUsername}"></span>）</span>
+  </li>
+</ul>
+</body>
+</html>

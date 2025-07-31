@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>マイページ</title>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<div>
+    ログイン：<span th:text="${userDisplayName}">ユーザーAさん</span>
+    <span>　</span>
+    <span>SNSの名称</span>
+</div>
+
+<!-- ナビゲーション -->
+<div>
+    <a th:href="@{/top}">トップページへ</a>
+    <a th:href="@{/logout}">ログアウト</a>
+</div>
+
+<!-- メインタイトル -->
+<h2>マイページ</h2>
+
+<!-- メニューとリンク -->
+<p><strong>メニュー</strong></p>
+
+<ul>
+    <li><a th:href="@{/posts/mine}">自分の投稿一覧</a></li>
+    <li><a th:href="@{/profile/edit}">プロフィール編集</a></li>
+    <li><a th:href="@{/users}">他のユーザー一覧</a></li>
+    <li><a th:href="@{/follows}">フォロー中のユーザー一覧</a></li>
+    <li><a th:href="@{/followers}">フォロワー一覧</a></li>
+</ul>
+
+<!-- 退会ボタン -->
+<form th:action="@{/withdraw}" method="post">
+    <button type="submit">退会する</button>
+</form>
+
+</body>
+</html>

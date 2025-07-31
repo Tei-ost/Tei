@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>投稿一覧 - 一般ユーザー</title>
+</head>
+<body>
+<h1>投稿一覧</h1>
+<ul>
+    <li th:each="post : ${posts}">
+        <span th:text="${post.content}"></span>
+        <span>（投稿者: <span th:text="${post.authorUsername}"></span>）</span>
+    </li>
+</ul>
+
+<h2>新しい投稿</h2>
+<form th:action="@{/posts/add}" method="post">
+    <textarea name="content" required></textarea><br>
+    <button type="submit">投稿する</button>
+</form>
+</body>
+</html>

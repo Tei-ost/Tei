@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>トップページ</title>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<div>
+    <span>ログイン：<strong th:text="${username} + 'さん'"></strong></span>
+    <span style="float:right;">SNSの名称</span>
+</div>
+
+<!-- メニュー -->
+<div>
+    <a th:href="@{/mypage}">マイページへ</a> |
+    <a th:href="@{/logout}">ログアウト</a>
+</div>
+
+<h3>トップページ</h3>
+
+<!-- 投稿フォーム -->
+<form th:action="@{/post}" method="post">
+    <textarea name="content" placeholder="投稿を入力してください" required></textarea>
+    <button type="submit">投稿</button>
+</form>
+
+<!-- 投稿一覧 -->
+<div th:each="post : ${posts}">
+    <p>
+        <strong th:text="${post.userDisplayName}">ユーザー名</strong><br>
+        <span th:text="${post.content}">コンテンツ</span><br>
+        <span th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+    </p>
+    <div>
+        <a th:if="${post.ownPost}" th:href="@{/post/delete/{id}(id=${post.id})}">
+            <button>投稿削除</button>
+        </a>
+        <a th:href="@{/post/like/{id}(id=${post.id})}">
+            ❤ <span th:text="${post.likeCount}">0</span>
+        </a>
+    </div>
+    <hr>
+</div>
+
+</body>
+</html>
